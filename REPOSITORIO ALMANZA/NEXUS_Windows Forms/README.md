@@ -1,38 +1,100 @@
-# NEXUS — v1.0.0-rc.1 (candidato sin validar)
-Juego individual C# / Windows Forms / SQL Server. Conserva las tres realidades IRIS, cadete, energía, estabilidad, cristales y colapso del terreno. Nueva interfaz isométrica dibujada por código, bus controlable, salud y misiones.
+# NEXUS — La última realidad · Release Candidate RC1
 
-## Instalación
-1. Instalar Visual Studio con Desarrollo de escritorio .NET y SDK .NET 8, SQL Server y SSMS.
-2. Ejecutar SQL/NEXUS_DATABASE.sql completo en SSMS. No ejecutar el script original archivado: elimina tablas.
-3. Editar NexusGame/appsettings.json: cambiar Server por el nombre de instancia que aparece al conectar en SSMS. Autenticación integrada de Windows; no publicar credenciales.
-4. Abrir NexusGame/NexusGame.csproj, restaurar NuGet y presionar F5. No se incluye ejecutable compilado.
+**Software Engineering Bootcamp 2026** · C# · Windows Forms · SQL Server · UNIFRANZ
 
-## Controles
-Flechas o WASD para mover bus/personaje, Enter para activar isla, Esc para regresar a estación, F5 para guardar. Estación restaura recursos. Recoger tres cristales por realidad. Evitar anomalías y terreno caído. Crear partidas independientes desde el menú, reanudar o eliminar con confirmación.
+## 1. Descripción
 
-## QA
-Crear partida A, entrar en IRIS-07, caminar, guardar, cerrar y reanudar; verificar posición, barras y terreno. Crear B, verificar A sigue presente; eliminar B y comprobar A. Probar conexión incorrecta y recuperación. Probar las tres misiones.
+NEXUS es un videojuego individual de exploración de realidades. Un cadete recorre islas y mapas de la red IRIS para recuperar fragmentos de memoria y descubrir la verdad detrás de la Base Aurora. Incluye controles de teclado, misiones, recursos, combate, portales, rescate, inventario y desenlace narrativo.
 
-## Limitaciones
-No compilado ni ejecutado en Windows en esta entrega. Perspectiva isométrica, no 3D real. Las partidas antiguas sin EstadoRC se conservan en SQL pero no aparecen en el nuevo menú. El retorno a una realidad elige una casilla disponible; la reanudación desde SQL conserva la posición exacta. Los mapas originales pueden contener zonas desconectadas. No se ha publicado en GitHub.
+**Alcance visual:** gráficos generados por código en Windows Forms, mapas isométricos y una perspectiva 3D simulada para el laberinto. No utiliza un motor gráfico 3D.
 
-## Ecos de IRIS — revisión visual
-- Crear cadete con nombre y edad; seleccionar, reanudar o eliminar partidas existentes.
-- Base Aurora: selecciona la primera isla y pulsa Enter para activar la misión y recuperar recursos.
-- Flechas/WASD: desplazamiento; Enter: activar isla; F5: guardar; Esc: regresar al bus.
-- Los capítulos se desbloquean en orden al recoger tres recursos. El informe permite guardar y regresar a la base.
-- El terreno colapsado se conserva al guardar dentro del mapa; al abandonar voluntariamente un capítulo incompleto se reconstruye para permitir otra ruta.
-- Arte procedural 2D, agua decorativa animada, vegetación, puentes decorativos, portales visuales y barras interpoladas. No incluye física de agua ni motor 3D.
-- Pruebas pendientes en Windows: compilación, conexión SQL, completar los tres capítulos, reanudar y eliminar partidas. No se ha publicado en GitHub.
+## 2. Requisitos y ejecución (Windows)
 
-## Revisión aventura
-I inventario, R batería, Espacio ataque, Q escudo, Esc rescate. Base con tres zonas. Mapas ampliados a 6x8 conectados. Los resultados incompletos conservan ecos y restauran rutas. Combate por pulsaciones, no IA autónoma. El estado de combate e inventario se guarda en EstadoRC; no requiere migración adicional si RC anterior funciona. Probar en Windows antes de publicar.
+- Visual Studio 2022 o posterior, con **Desarrollo de escritorio de .NET**.
+- SDK y runtime **.NET 8** para Windows.
+- SQL Server (Express o Developer) y SQL Server Management Studio (SSMS).
+- Acceso a NuGet para restaurar el paquete `Microsoft.Data.SqlClient` (5.2.2).
 
-## La última realidad — actualización
-Ejecutar SQL/NEXUS_DATABASE.sql antes de abrir el proyecto: agrega tres realidades sin borrar las partidas. Seis capítulos, enemigos autónomos, F10 para salir. El final elimina únicamente la partida activa tras vencer al jefe final; las otras partidas permanecen. Guardar con F5. Probar guardado en combate, derrota, reanudación y final. No compilado en Windows en este entorno.
+### Pasos
 
-### Revisión dimensional
-IRIS-07 tiene tres mapas; Enter en la casilla final (7,5) abre el siguiente tras recuperar tres ecos. IRIS-30 usa perspectiva raycasting y minimapa: A/D gira, W/S avanza. E dispara munición, T repara una casilla caída, H solicita rescate. Los ecos y el terreno se conservan tras rescate; el punto de entrada se recalcula. El inventario adicional se persiste en EstadoRC (JSON). Los códigos SQL existentes se conservan. No se ha compilado en Windows. Recomendado crear partida nueva porque cambió la geometría de mapas.
+1. Descarga el repositorio o la Release y localiza esta carpeta: `REPOSITORIO ALMANZA/NEXUS_Windows Forms`.
+2. Abre SSMS y conéctate a tu instancia local de SQL Server.
+3. Abre `SQL/NEXUS_DATABASE.sql` en SSMS, **revísalo** y ejecútalo. Crea la base `NexusDB` si no existe y prepara tablas/datos. Si tienes una base anterior, haz copia de seguridad antes de modificarla.
+4. Abre `NexusGame/appsettings.json` y sustituye únicamente el valor de servidor/instancia por el que usas en SSMS. Se utiliza autenticación integrada de Windows; no publiques contraseñas reales.
+5. Abre `NexusGame/NexusGame.csproj` en Visual Studio, restaura paquetes NuGet y ejecuta con **F5** (o Compilar > Compilar solución y luego Iniciar).
+6. Se abrirá la introducción. Selecciona **Iniciar sistema**, crea una partida y visita la Base Aurora para comenzar.
 
-### Reintento de realidad
-Si no quedan casillas vecinas transitables (salvo portal utilizable), se activa el rescate, se reinicia solo la realidad fallida y se guarda en SQL antes de volver al menú. Al reanudar se inicia en Base Aurora. Se conservan inventario y capítulos anteriores; los fragmentos, terreno y frascos del mapa fallido se reinician.
+**Importante:** no hay instalador verificado ni un ejecutable autónomo publicado como parte de esta RC. El método de entrega es compilar desde el código fuente. No se necesita ejecutar archivos de `bin` ni `obj` del repositorio: Visual Studio los genera.
+
+## 3. Funciones disponibles para QA
+
+- Crear cadete y partida nueva con nombre y edad.
+- Consultar, reanudar y eliminar partidas con confirmación.
+- Guardar progreso en SQL Server: recursos, ubicación, misiones e inventario.
+- Explorar las realidades IRIS y cruzar portales; IRIS-07 tiene tres mundos.
+- Recuperar ecos, usar recursos, inventario, herramientas y combates.
+- Sistema de rescate y reintento de realidad fallida.
+- Cierre del juego con guardado opcional y final de la historia.
+
+## 4. Controles
+
+| Tecla | Acción |
+| --- | --- |
+| WASD / Flechas | Mover bus/cadete; en laberinto A/D gira y W/S avanza |
+| Enter | Entrar en isla, usar portal o interactuar |
+| Espacio | Atacar con espada en combate |
+| E | Disparar |
+| Q | Utilizar escudo |
+| R | Consumir batería para recuperar energía |
+| I | Abrir inventario |
+| T | Reparar terreno si hay herramientas |
+| H | Solicitar rescate |
+| F5 | Guardar partida en SQL Server |
+| Esc | Volver o solicitar rescate según la escena |
+| F10 | Salir del videojuego |
+
+## 5. Prueba mínima recomendada (sin cuentas reales)
+
+Usa perfiles ficticios como **CadeteQA1 (20 años)** y **CadeteQA2 (21 años)**; se crean desde el menú, no son usuarios de SQL Server ni contraseñas.
+
+1. Crea CadeteQA1, recorre IRIS-07 y recoge un fragmento.
+2. Presiona F5. Cierra completamente el juego y vuelve a abrirlo.
+3. Reanuda CadeteQA1 y verifica posición, recursos y progreso.
+4. Crea CadeteQA2 y comprueba que ambas partidas aparecen.
+5. Elimina CadeteQA2 y verifica que CadeteQA1 sigue disponible.
+6. Queda atrapado por colapso de terreno: comprueba el informe de derrota, regreso a Aurora y reintento solamente de la realidad fallida.
+7. Comprueba que otra persona puede completar estos pasos usando únicamente este README.
+
+**Resultados:** anota fecha, equipo, acción, resultado esperado, resultado observado y evidencia en `QA/PRUEBAS_RC1.md`.
+
+## 6. Limitaciones y seguimiento
+
+- Instalar, compilar, conectarse a SQL Server y reanudar partida en **otra computadora** aún requiere una prueba independiente documentada.
+- Algunas rutas de terreno colapsable pueden quedar bloqueadas; verificar la detección y reintento en todos los mundos.
+- Gráficos 2D y 3D simulado: no hay física 3D realista ni multijugador.
+- La opción de ejecución en red local y el instalador conectado a GitHub no están implementados.
+- Los problemas pendientes se registran en la sección **Issues** del repositorio.
+
+## 7. Estructura del proyecto
+
+```text
+NEXUS_Windows Forms/
+├── NexusGame/
+│   ├── NexusGame.csproj
+│   ├── Program.cs
+│   ├── appsettings.json
+│   ├── Data/
+│   ├── Models/
+│   └── UI/
+├── SQL/
+│   └── NEXUS_DATABASE.sql
+├── QA/
+│   └── PRUEBAS_RC1.md
+└── README.md
+```
+
+## 8. Autoría
+
+Leonor Alejandra Almanza Arroyo · UNIFRANZ — Universidad Franz Tamayo · Cochabamba, Bolivia.
+
+**Versión:** `v1.0.0-rc.1` — candidata para evaluación QA, no lanzamiento final certificado.
