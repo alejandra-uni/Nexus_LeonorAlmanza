@@ -1,0 +1,25 @@
+name: NEXUS RC1 - Compilación Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restaurar dependencias
+        run: dotnet restore "REPOSITORIO ALMANZA/NEXUS_Windows Forms/NexusGame/NexusGame.csproj"
+      - name: Compilar NEXUS
+        run: dotnet build "REPOSITORIO ALMANZA/NEXUS_Windows Forms/NexusGame/NexusGame.csproj" --configuration Release --no-restore
