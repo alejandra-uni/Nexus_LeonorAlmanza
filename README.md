@@ -8,7 +8,7 @@ Videojuego individual de exploración, misiones y realidades IRIS, desarrollado 
 
 **[MISIÓN 02 — Instrucciones y paquete QA](MISION_02_QA/README.md)**
 
-- **Jugar sin Visual Studio ni SQL Server:** descarga el ejecutable portátil Windows desde GitHub Actions (después de una compilación exitosa). Guarda partidas localmente en JSON.
+- **Jugar sin Visual Studio ni SQL Server:** descarga el [ejecutable portátil Windows x64](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/actions/runs/47707905888) (artefacto **NEXUS-PORTATIL-WINDOWS-X64**, compilación exitosa). Guarda partidas localmente en JSON.
 - **Evaluación técnica con SQL Server:** utiliza el código fuente y el modo `NEXUS_STORAGE=SQL`, siguiendo el manual.
 - **[Funciones y limitaciones](MISION_02_QA/FUNCIONALIDADES_Y_LIMITACIONES.md)** · **[Datos de prueba](MISION_02_QA/DATOS_Y_PRUEBAS.md)**
 
@@ -36,7 +36,7 @@ Despiertas en una estación sin recuerdos. Aurora te guía hacia seis realidades
 
 ## Estado de la RC1
 
-El código y las instrucciones están disponibles. El ejecutable portátil se publica como **artefacto de GitHub Actions** si la compilación Windows x64 finaliza correctamente. La prueba por un estudiante QA externo está pendiente; no se afirma que se haya verificado.
+El código y las instrucciones están disponibles. El ejecutable portátil Windows x64 **se compiló y publicó correctamente** como [artefacto de GitHub Actions](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/actions/runs/47707905888) (descarga desde **Artifacts**, con sesión iniciada en GitHub). Esto confirma la compilación, no sustituye las pruebas de ejecución y guardado por otro estudiante. La prueba por un estudiante QA externo está pendiente; no se afirma que se haya verificado.
 
 **Pendientes conocidos:** gráficos 2D/3D simulado, posibles rutas bloqueadas, instalación externa por probar, sin instalador ni red local. Se documentan en [Funciones y limitaciones](MISION_02_QA/FUNCIONALIDADES_Y_LIMITACIONES.md) y en Issues.
 
