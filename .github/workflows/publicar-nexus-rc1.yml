@@ -1,0 +1,38 @@
+name: Publicar NEXUS RC1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publicar-nexus-rc1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release-rc1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar archivos del repositorio
+        uses: actions/checkout@v4
+      - name: Descargar ejecutable portatil comprobado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47707905888 --repo "$GITHUB_REPOSITORY" --name "NEXUS-PORTATIL-WINDOWS-X64" --dir dist
+          test -f dist/NexusGame.exe
+      - name: Empaquetar ejecutable
+        run: |
+          cd dist
+          zip -r ../NEXUS-PORTATIL-WINDOWS-X64.zip .
+      - name: Publicar v1.0.0-rc.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v1.0.0-rc.1" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La Release ya existe. No se sobrescribirá."
+          else
+            gh release create "v1.0.0-rc.1" "NEXUS-PORTATIL-WINDOWS-X64.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "NEXUS — Release Candidate RC1" --notes-file "RELEASE_RC1.md" --prerelease
+          fi

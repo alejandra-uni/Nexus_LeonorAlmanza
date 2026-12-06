@@ -6,9 +6,9 @@ Este directorio reúne lo necesario para estudiantes de control de calidad (QA) 
 
 **Modo portátil (partidas locales).**
 
-1. Entra a [GitHub Actions — NEXUS ejecutable portátil](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/actions/workflows/nexus-ejecutable-windows.yml).
-2. Abre una ejecución que diga **Success** y descarga el artefacto `NEXUS-PORTATIL-WINDOWS-X64`.
-3. Extrae el archivo descargado en una carpeta.
+1. Entra a la [Release oficial NEXUS v1.0.0-rc.1](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/tag/v1.0.0-rc.1).
+2. Descarga el archivo adjunto **`NEXUS-PORTATIL-WINDOWS-X64.zip`** en **Assets** (no el ZIP de código fuente).
+3. Extrae el ZIP en una carpeta de Windows.
 4. Ejecuta `NexusGame.exe` en Windows de 64 bits.
 5. Crea un cadete, juega y utiliza **F5** para guardar.
 6. Cierra el juego y vuelve a abrirlo: elige **Reanudar**.
@@ -19,7 +19,7 @@ Las partidas se guardan automáticamente en **`%LOCALAPPDATA%\NEXUS\partidas.jso
 
 **Importante:** este modo guarda localmente en JSON. **No sirve para demostrar persistencia SQL Server.** Las partidas locales y las partidas SQL son independientes.
 
-Si GitHub Actions todavía no produjo un artefacto, sigue las instrucciones de la opción B; no afirmamos que exista un ejecutable descargable hasta que la compilación y publicación terminen correctamente.
+La compilación del ejecutable portátil ya fue exitosa. Si la Release aún no muestra el archivo adjunto, también puede descargarse desde el [resultado de compilación](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/actions/runs/47707905888) iniciando sesión en GitHub.
 
 ## Opción B — Compilar y probar NEXUS con SQL Server (integración académica)
 

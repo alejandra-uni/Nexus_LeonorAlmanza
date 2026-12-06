@@ -10,7 +10,7 @@ Videojuego individual de exploración, misiones y realidades IRIS, desarrollado 
 
 - **Jugar sin Visual Studio ni SQL Server:** descarga el [ejecutable portátil Windows x64](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/actions/runs/47707905888) (artefacto **NEXUS-PORTATIL-WINDOWS-X64**, compilación exitosa). Guarda partidas localmente en JSON.
 - **Evaluación técnica con SQL Server:** utiliza el código fuente y el modo `NEXUS_STORAGE=SQL`, siguiendo el manual.
-- **[Funciones y limitaciones](MISION_02_QA/FUNCIONALIDADES_Y_LIMITACIONES.md)** · **[Datos de prueba](MISION_02_QA/DATOS_Y_PRUEBAS.md)**
+- **[Funciones y limitaciones](MISION_02_QA/FUNCIONALIDADES_Y_LIMITACIONES.md)** · **[Datos y casos de prueba](REPOSITORIO%20ALMANZA/NEXUS_Windows%20Forms/QA/PRUEBAS_RC1.md)**
 
 ## ¿De qué trata?
 
@@ -40,7 +40,7 @@ El código y las instrucciones están disponibles. El ejecutable portátil Windo
 
 **Pendientes conocidos:** gráficos 2D/3D simulado, posibles rutas bloqueadas, instalación externa por probar, sin instalador ni red local. Se documentan en [Funciones y limitaciones](MISION_02_QA/FUNCIONALIDADES_Y_LIMITACIONES.md) y en Issues.
 
-**Misión 03:** la Release `v1.0.0-rc.1` debe publicarse separadamente en la sección Releases.
+**Misión 03:** consulta la [Release oficial v1.0.0-rc.1](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/tag/v1.0.0-rc.1) para descargar el juego y revisar las limitaciones conocidas.
 
 ## Créditos
 

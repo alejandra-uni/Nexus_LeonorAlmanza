@@ -41,7 +41,7 @@ La persona que juega despierta en una estación olvidada, recibe instrucciones d
 - Los datos guardados en modo local no se transfieren automáticamente a SQL y viceversa.
 - Los gráficos son 2D con una perspectiva simulada en el laberinto; no hay motor 3D.
 - Algunos caminos pueden quedar aislados al colapsar el terreno; existe mecanismo de rescate, pendiente de pruebas externas en todos los escenarios.
-- El build portátil Windows x64 necesita completarse exitosamente en GitHub Actions antes de distribuirse.
+- El ejecutable portátil Windows x64 se compiló correctamente en GitHub Actions; su funcionamiento y guardado fueron comprobados por la desarrolladora. Las pruebas por un evaluador externo siguen pendientes.
 - No existe instalador tradicional ni funcionamiento en red local.
 - El juego no tiene firma digital comercial.
 - La compatibilidad y el guardado en equipos de QA externos no se han verificado todavía.
