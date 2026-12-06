@@ -42,7 +42,7 @@ Se verificó en la computadora de desarrollo que el ejecutable portátil inicia 
 - El modo académico conserva la conexión a SQL Server y necesita configurar una instancia. Los guardados de ambos modos son independientes.
 - Los escenarios son 2D con perspectiva simulada, no un motor 3D real.
 - No incluye instalador interactivo ni funcionamiento en red local.
-- El ejecutable no tiene firma digital comercial. Windows puede mostrar una advertencia de seguridad; conviene verificar la procedencia antes de abrirlo.
+- El ejecutable no tiene firma digital comercial. Windows puede mostrar una advertencia de seguridad 
 
 Estas limitaciones técnicas no impidieron que la desarrolladora ejecutara el juego y comprobara el guardado portátil. La evaluación externa es una etapa posterior, no un error detectado.
 
