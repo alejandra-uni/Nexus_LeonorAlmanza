@@ -1,0 +1,17 @@
+# NEXUS — v1.0.0-rc.1 (candidato sin validar)
+Juego individual C# / Windows Forms / SQL Server. Conserva las tres realidades IRIS, cadete, energía, estabilidad, cristales y colapso del terreno. Nueva interfaz isométrica dibujada por código, bus controlable, salud y misiones.
+
+## Instalación
+1. Instalar Visual Studio con Desarrollo de escritorio .NET y SDK .NET 8, SQL Server y SSMS.
+2. Ejecutar SQL/NEXUS_DATABASE.sql completo en SSMS. No ejecutar el script original archivado: elimina tablas.
+3. Editar NexusGame/appsettings.json: cambiar Server por el nombre de instancia que aparece al conectar en SSMS. Autenticación integrada de Windows; no publicar credenciales.
+4. Abrir NexusGame/NexusGame.csproj, restaurar NuGet y presionar F5. No se incluye ejecutable compilado.
+
+## Controles
+Flechas o WASD para mover bus/personaje, Enter para activar isla, Esc para regresar a estación, F5 para guardar. Estación restaura recursos. Recoger tres cristales por realidad. Evitar anomalías y terreno caído. Crear partidas independientes desde el menú, reanudar o eliminar con confirmación.
+
+## QA
+Crear partida A, entrar en IRIS-07, caminar, guardar, cerrar y reanudar; verificar posición, barras y terreno. Crear B, verificar A sigue presente; eliminar B y comprobar A. Probar conexión incorrecta y recuperación. Probar las tres misiones.
+
+## Limitaciones
+No compilado ni ejecutado en Windows en esta entrega. Perspectiva isométrica, no 3D real. Las partidas antiguas sin EstadoRC se conservan en SQL pero no aparecen en el nuevo menú. El retorno a una realidad elige una casilla disponible; la reanudación desde SQL conserva la posición exacta. Los mapas originales pueden contener zonas desconectadas. No se ha publicado en GitHub.
