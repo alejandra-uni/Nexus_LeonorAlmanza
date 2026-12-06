@@ -1,87 +1,37 @@
-# NEXUS — Training System
+# NEXUS — Proyecto académico
 
-## Descripción del proyecto
+Videojuego y ejercicios de programación desarrollados en C# para **UNIFRANZ** (Universidad Franz Tamayo). Este repositorio reúne el trabajo inicial de Programación II, la documentación de ingeniería y el espacio para la Release Candidate RC1 de NEXUS.
 
-NEXUS es un proyecto académico desarrollado en C# para Programación II. La versión H3 es una aplicación de consola inspirada en la exploración de realidades. Permite registrar los datos de un cadete, comprobar si cumple los requisitos de conexión y realizar operaciones desde un menú.
+## Organización
 
-El proyecto utiliza clases, objetos, constructores, campos, propiedades, métodos, condiciones, ciclos, matrices para los mapas y un módulo de prueba de conexión TCP.
+| Carpeta | Contenido |
+| --- | --- |
+| [NEXUS_CSharp_Consola](NEXUS_CSharp_Consola/) | Versión académica inicial en C# / .NET: proyecto de consola **Nexus** y una interfaz Windows Forms temprana **Nexus.UI**. No es el videojuego RC1. |
+| [REPOSITORIO ALMANZA](REPOSITORIO%20ALMANZA/) | Entregas y documentación de evolución de NEXUS. |
+| [Manual Técnico de Programación II](Manual%20T%C3%A9cnico%20de%20Programaci%C3%B3n%20II/) | Manual de contenidos del curso. |
+| [docs](docs/) | Diseño, arquitectura, análisis y evidencias. |
+| [ENGINEERING_REVIEW_NEXUS .md](ENGINEERING_REVIEW_NEXUS%20.md) | Revisión de ingeniería anterior. |
 
-## Objetivo
+## NEXUS — versión de consola (H3)
 
-Comprender cómo se organiza una aplicación de C# mediante clases y objetos y utilizar el propio proyecto para repasar los temas de Programación II. La evolución propuesta consiste en transformar gradualmente la experiencia en una aplicación de escritorio con Windows Forms y persistencia en SQL Server, manteniendo como base las reglas y los elementos creados en H3.
+Implementa en C# el registro y validación del cadete, recursos como energía y estabilidad, selección de realidades IRIS, exploración de mapas, recolección de recursos y prueba de conexión TCP.
 
-## Funcionalidades implementadas en la versión H3
+**Ejecución:** abrir `NEXUS_CSharp_Consola/Nexus/Nexus.slnx` o `NEXUS_CSharp_Consola/Nexus/Nexus/Nexus.csproj` con Visual Studio compatible con .NET 10 y ejecutar el proyecto de consola. Esta versión **no requiere SQL Server**.
 
-- Registro y validación inicial de datos del cadete.
-- Gestión de energía y estabilidad.
-- Cadete principal y cadete de respaldo.
-- Selección de tres realidades: IRIS-07, IRIS-12 e IRIS-21.
-- Exploración de mapas de 6 por 8 casillas, recolección de recursos y anomalías.
-- Consulta de estado, recuperación de energía y reglas de advertencia.
-- Prueba de conexión TCP.
+> Nota: la carpeta histórica incluye también el proyecto `Nexus.UI` de Windows Forms; se conserva como evidencia de evolución, separado de la RC1.
 
-La versión actual es de consola. Windows Forms, el inventario persistente, el catálogo general de misiones y el guardado en SQL Server son parte de la propuesta de evolución y todavía deben implementarse.
+## NEXUS — videojuego Windows Forms + SQL Server (RC1)
 
-## Tecnologías actuales y propuestas
+La nueva versión de exploración *La última realidad* se prepara para pruebas externas. Su código fuente, script de SQL Server y manual de ejecución deben cargarse en una carpeta nueva **NEXUS_RC1_WindowsForms_SQL/**. El código RC1 aún no está publicado en este repositorio; no confundirlo con versiones anteriores.
 
-- **Actual:** C#, .NET 10 y aplicación de consola.
-- **Propuesta:** C# con Windows Forms para la interfaz gráfica.
-- **Propuesta:** SQL Server con ADO.NET para guardar y recuperar el progreso.
+Funcionalidades a verificar con la RC1: creación y eliminación de partidas, guardado y continuación, varias realidades, inventario, misiones, rescates y cierre del juego. La compilación, la conexión de SQL Server y la persistencia se deben validar en una computadora distinta antes de la entrega.
 
-## Cómo ejecutar el proyecto actual
+## Para evaluadores QA
 
-1. Clonar o descargar este repositorio.
-2. Abrir la solución `NEXUS/Nexus/Nexus.slnx` en una versión de Visual Studio compatible con el proyecto.
-3. Abrir el proyecto `NEXUS/Nexus/Nexus/Nexus.csproj`.
-4. Ejecutar el proyecto desde Visual Studio.
+Cuando esté publicada la Release `v1.0.0-rc.1`, sus instrucciones de instalación, configuración y ejecución estarán en el README de la carpeta RC1. Es necesario usar Visual Studio, .NET para Windows, SQL Server y el script correspondiente; **no subir contraseñas ni datos sensibles**.
 
-El proyecto actual no requiere una base de datos SQL Server para ejecutarse. La configuración de SQL Server será documentada cuando se implemente la persistencia.
+**Estado:** reorganización del repositorio en preparación de RC1. La publicación de la versión candidata todavía está pendiente.
 
-## Estructura del repositorio
+## Autoría
 
-La organización de los documentos de evolución sigue la estructura solicitada. Se conserva también, sin eliminar ni reemplazar su contenido, la carpeta del manual técnico de Programación II.
-
-```text
-NEXUS/
-├── README.md
-├── .gitignore
-├── [solución y código existente]
-├── docs/
-│   ├── diseño-del-juego.md
-│   ├── arquitectura-actual.md
-│   ├── arquitectura-propuesta.md
-│   ├── modelo-de-datos-propuesto.md
-│   ├── analisis-tecnico.md
-│   └── evidencias/
-│       └── diagramas.md
-├── Manual Técnico de Programación II/
-│   ├── README.md
-│   └── [secciones y archivos existentes del manual]
-└── NEXUS/
-    └── [solución y código fuente H3 existente]
-```
-
-La carpeta `Manual Técnico de Programación II/` se mantiene en la raíz del repositorio. La carpeta interna `NEXUS/` contiene la solución y el código C# que se desarrollaron para H3; no se reemplazan por los documentos de diseño.
-
-## Documentación de la evolución
-
-1. [Diseño del juego](docs/diseno-del-juego.md) — visión, ciclo de juego, reglas, cuatro wireframes, experiencia de usuario y alcance.
-2. [Arquitectura actual](docs/arquitectura-actual.md) — descripción de las clases y funciones que existen en H3 y sus limitaciones.
-3. [Arquitectura propuesta](docs/arquitectura-propuesta.md) — separación de Windows Forms, lógica del juego y acceso a datos.
-4. [Modelo de datos propuesto](docs/modelo-de-datos-propuesto.md) — entidades, relaciones y estrategia de persistencia en SQL Server.
-5. [Análisis técnico](docs/analisis-tecnico.md) — alternativas, decisiones, viabilidad, fuentes técnicas y verificación de información obtenida con IA.
-6. [Diagramas y evidencias](docs/evidencias/diagramas.md) — ciclo principal y arquitectura.
-
-## Manual técnico para el H3
-
-El manual está dividido en seis secciones: arquitectura y programación orientada a objetos; fundamentos de clases y objetos; herencia, polimorfismo e interfaces; colecciones y LINQ; análisis del funcionamiento; y un banco de preguntas de repaso.
-
-[Consultar el índice del manual técnico](Manual%20T%C3%A9cnico%20de%20Programaci%C3%B3n%20II/README.md).
-
-Los conceptos que no aparecen implementados directamente en el código se explican como materia de estudio y se diferencian de las funciones que sí tiene el proyecto.
-
-## Autora
-
-Leonor Alejandra Almanza Arroyo
-
-Proyecto académico de Programación II. Universidad Privada Franz Tamayo (UNIFRANZ), Cochabamba, Bolivia.
+Leonor Alejandra Almanza Arroyo — Proyecto académico de Programación II / Desarrollo de Software — UNIFRANZ, Cochabamba, Bolivia.

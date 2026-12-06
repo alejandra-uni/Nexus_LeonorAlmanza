@@ -1,9 +1,0 @@
-NEXUS — VERSION MODIFICADA
-
-Flujo: INTRO -> REGISTRO -> HUB DE REALIDADES -> MAPA DEL MUNDO.
-En Hub: izquierda/derecha (o A/D) para elegir IRIS-07, IRIS-12, IRIS-21; Enter/ABORDAR para entrar. El bus se desplaza en la banda inferior. Botones para recuperar +20 energía y guardar estado SQL.
-Dentro del mapa: conserva el tablero y mecánicas originales. Al salir de una casilla, salvo la base, el suelo se derrumba y la casilla queda bloqueada (╳).
-
-Ejecuta SQL/NEXUS_DATABASE.sql. Abre NexusGame/NexusGame.csproj en Visual Studio 2022, restaura paquetes y F5.
-
-Aviso: paquete modificado en fuente, no compilado ni ejecutado aquí. El efecto de colapso es de sesión y no se persiste. La recuperación completa de partida y menú de partidas guardadas sigue pendiente.
