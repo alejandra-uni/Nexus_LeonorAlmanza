@@ -1,0 +1,24 @@
+name: Actualizar descripcion Release NEXUS RC1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RELEASE_RC1.md'
+      - '.github/workflows/actualizar-release-rc1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-descripcion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Actualizar únicamente texto de la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit "v1.0.0-rc.1" --repo "$GITHUB_REPOSITORY" --notes-file "RELEASE_RC1.md"

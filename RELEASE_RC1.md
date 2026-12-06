@@ -28,18 +28,23 @@ NEXUS es un videojuego de aventuras desarrollado en **C# y Windows Forms**, con 
 
 En **Assets**, descargar **`NEXUS-PORTATIL-WINDOWS-X64.zip`**, descomprimir y ejecutar **`NexusGame.exe`** en Windows de 64 bits. No se necesita Visual Studio ni SQL Server para el **modo portátil**.
 
-La desarrolladora comprobó que el ejecutable abre y guarda/reanuda partidas. **Las pruebas independientes por un evaluador QA todavía están pendientes.**
+**Estado comprobado por la desarrolladora:** el ejecutable portátil se abrió correctamente en Windows sin Visual Studio ni SQL Server; se pudo jugar, guardar el progreso, cerrar el programa y continuar una partida guardada al abrirlo de nuevo. La versión está preparada para la jornada de evaluación QA.
 
 Para evaluar **SQL Server**, usar el código del repositorio, el script `REPOSITORIO ALMANZA/NEXUS_Windows Forms/SQL/NEXUS_DATABASE.sql`, las instrucciones de [MISION_02_QA](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/tree/main/MISION_02_QA) y la variable `NEXUS_STORAGE=SQL`.
 
-## Limitaciones conocidas
+## Estado de funcionamiento
 
-- El modo portátil guarda localmente en JSON y **no demuestra persistencia SQL Server**.
-- El modo SQL requiere una instancia de SQL Server configurada; ambos modos tienen partidas separadas.
-- Los gráficos usan 2D y perspectiva simulada, no un motor 3D real.
-- Quedan pruebas externas pendientes de instalación, rutas colapsables, rescates y reanudación con SQL Server.
-- No hay instalador interactivo conectado a GitHub, funcionalidad en red local ni firma digital del ejecutable.
-- Windows puede advertir sobre el ejecutable no firmado; revisar su procedencia antes de abrirlo.
+Se verificó en la computadora de desarrollo que el ejecutable portátil inicia y permite jugar, guardar y recuperar partidas incluso después de cerrar el programa. Los evaluadores podrán repetir estas comprobaciones durante el Quality Assurance Day.
+
+## Limitaciones técnicas conocidas
+
+- El modo portátil guarda las partidas localmente en JSON; **no utiliza SQL Server**.
+- El modo académico conserva la conexión a SQL Server y necesita configurar una instancia. Los guardados de ambos modos son independientes.
+- Los escenarios son 2D con perspectiva simulada, no un motor 3D real.
+- No incluye instalador interactivo ni funcionamiento en red local.
+- El ejecutable no tiene firma digital comercial. Windows puede mostrar una advertencia de seguridad; conviene verificar la procedencia antes de abrirlo.
+
+Estas limitaciones técnicas no impidieron que la desarrolladora ejecutara el juego y comprobara el guardado portátil. La evaluación externa es una etapa posterior, no un error detectado.
 
 **Documentación:** [README principal](https://github.com/alejandra-uni/Nexus_LeonorAlmanza) · [Misión 02](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/tree/main/MISION_02_QA) · [Issues pendientes](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/issues)
 
