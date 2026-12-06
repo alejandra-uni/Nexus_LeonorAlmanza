@@ -1,0 +1,34 @@
+name: NEXUS - ejecutable portatil Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'REPOSITORIO ALMANZA/NEXUS_Windows Forms/NexusGame/**'
+      - '.github/workflows/nexus-ejecutable-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publicar NEXUS portable Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish "REPOSITORIO ALMANZA/NEXUS_Windows Forms/NexusGame/NexusGame.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o portable
+      - name: Guardar ejecutable descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-PORTATIL-WINDOWS-X64
+          path: portable/
+          if-no-files-found: error
+          retention-days: 30
