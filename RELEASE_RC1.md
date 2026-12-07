@@ -4,6 +4,14 @@
 **Software Engineering Bootcamp 2026 · UNIFRANZ**  
 **Proyecto individual:** NEXUS: La última realidad
 
+## Descargar ejecutable NEXUS
+
+**[⬇ Descargar directamente NEXUS-PORTATIL-WINDOWS-X64.zip](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/download/v1.0.0-rc.1/NEXUS-PORTATIL-WINDOWS-X64.zip)**
+
+Extrae el ZIP y ejecuta **`NexusGame.exe`** en Windows de 64 bits. El modo portátil guarda las partidas localmente, sin configurar SQL Server ni abrir Visual Studio.
+
+**[Ver la Release oficial v1.0.0-rc.1](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/tag/v1.0.0-rc.1)**
+
 ## Funcionalidades disponibles
 
 NEXUS es un videojuego de aventuras desarrollado en **C# y Windows Forms**, con persistencia SQL Server en el modo académico.
@@ -26,7 +34,7 @@ NEXUS es un videojuego de aventuras desarrollado en **C# y Windows Forms**, con 
 
 ## Descargar y ejecutar
 
-En **Assets**, descargar **`NEXUS-PORTATIL-WINDOWS-X64.zip`**, descomprimir y ejecutar **`NexusGame.exe`** en Windows de 64 bits. No se necesita Visual Studio ni SQL Server para el **modo portátil**.
+Desde el [enlace de descarga directa](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/download/v1.0.0-rc.1/NEXUS-PORTATIL-WINDOWS-X64.zip) o desde **Assets**, descargar **`NEXUS-PORTATIL-WINDOWS-X64.zip`**, descomprimir y ejecutar **`NexusGame.exe`** en Windows de 64 bits. No se necesita Visual Studio ni SQL Server para el **modo portátil**.
 
 **Estado comprobado por la desarrolladora:** el ejecutable portátil se abrió correctamente en Windows sin Visual Studio ni SQL Server; se pudo jugar, guardar el progreso, cerrar el programa y continuar una partida guardada al abrirlo de nuevo. La versión está preparada para la jornada de evaluación QA.
 
