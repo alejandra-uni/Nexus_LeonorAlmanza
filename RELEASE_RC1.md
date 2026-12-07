@@ -4,13 +4,7 @@
 **Software Engineering Bootcamp 2026 · UNIFRANZ**  
 **Proyecto individual:** NEXUS: La última realidad
 
-## Descargar ejecutable NEXUS
-
-**[⬇ Descargar directamente NEXUS-PORTATIL-WINDOWS-X64.zip](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/download/v1.0.0-rc.1/NEXUS-PORTATIL-WINDOWS-X64.zip)**
-
-Extrae el ZIP y ejecuta **`NexusGame.exe`** en Windows de 64 bits. El modo portátil guarda las partidas localmente, sin configurar SQL Server ni abrir Visual Studio.
-
-**[Ver la Release oficial v1.0.0-rc.1](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/tag/v1.0.0-rc.1)**
+**[Descargar ejecutable: NEXUS-PORTATIL-WINDOWS-X64.zip](https://github.com/alejandra-uni/Nexus_LeonorAlmanza/releases/download/v1.0.0-rc.1/NEXUS-PORTATIL-WINDOWS-X64.zip)**
 
 ## Funcionalidades disponibles
 
